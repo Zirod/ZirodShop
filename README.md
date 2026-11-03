@@ -1,159 +1,152 @@
-# Turborepo starter
+# ZirodShop
 
-This Turborepo starter is maintained by the Turborepo core team.
+**ZirodShop** est un projet de boutique e-commerce conçu pour proposer une plateforme de vente en ligne avec un espace client et un espace d'administration.
 
-## Using this example
+Le projet repose sur une architecture modulaire visant à faciliter la maintenance, l'évolution et l'intégration de nouvelles fonctionnalités sans compromettre les modules existants.
 
-Run the following command:
+L'objectif est de construire une application structurée, évolutive et adaptée à des besoins réels de gestion commerciale.
 
-```sh
-npx create-turbo@latest
+## Statut du projet
+
+🚧 **En cours de développement**
+
+Le projet est actuellement en phase de construction de son architecture et de ses fonctionnalités.
+
+## Fonctionnalités
+
+### Espace client
+
+L'espace client permettra aux utilisateurs de :
+
+- Créer un compte et s'authentifier.
+- Consulter le catalogue des produits.
+- Rechercher des produits.
+- Filtrer les produits selon différents critères.
+- Gérer leurs achats et leurs commandes.
+
+### Espace administration
+
+L'espace administrateur sera consacré à la gestion de la boutique.
+
+Fonctionnalités prévues :
+
+- Gestion des produits.
+- Gestion des stocks.
+- Alertes de stock.
+- Gestion des commandes.
+- Génération de factures au format PDF.
+- Consultation et gestion de l'inventaire en un clic.
+
+## Stack technique
+
+Le projet s'appuie sur les technologies suivantes :
+
+| Domaine | Technologies |
+|---|---|
+| Frontend | Next.js, React.js |
+| Styling | SCSS, Bootstrap |
+| Backend | Node.js, Fastify |
+| Langage | TypeScript |
+| Architecture | Monorepo modulaire |
+| Base de données | PostgreSQL (prévu) |
+| ORM | Prisma (prévu) |
+| Gestionnaire de paquets | pnpm (prévu) |
+
+## Architecture du projet
+
+ZirodShop adopte une architecture monorepo afin de centraliser les différentes applications et les packages partagés.
+
+L'organisation recherchée sépare les responsabilités entre le frontend, le backend, la base de données et les ressources communes.
+
+```text
+zirodShop/
+│
+├── apps/
+│   ├── web/                 # Application frontend Next.js
+│   │
+│   └── api/                 # API backend Fastify
+│
+├── packages/
+│   ├── ui/                  # Composants UI partagés
+│   │
+│   ├── database/            # Configuration et accès BDD
+│   │
+│   ├── types/               # Types partagés
+│   │
+│   └── validators/          # Schémas de validation partagés
+│
+├── package.json
+├── pnpm-workspace.yaml
+├── turbo.json
+└── README.md
 ```
 
-## What's inside?
+*Cette structure représente l'organisation cible du monorepo.*
 
-This Turborepo includes the following packages/apps:
+### Frontend — Next.js
 
-### Apps and Packages
+L'application frontend est organisée de manière modulaire afin de séparer les composants, les fonctionnalités et les responsabilités de présentation.
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+Le système de styles repose sur SCSS et Bootstrap, avec une volonté de centraliser les éléments graphiques dans un Design System réutilisable.
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+### Backend — Fastify
 
-### Utilities
+Le backend repose sur une architecture modulaire organisée autour de plusieurs couches :
 
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo build
+```text
+module/
+├── routes/
+├── controllers/
+├── services/
+├── repositories/
+└── tests/
 ```
 
-Without global `turbo`, use your package manager:
+Chaque couche possède une responsabilité précise :
 
-```sh
-cd my-turborepo
-npx turbo build
-npm dlx turbo build
-npm exec turbo build
-```
+- **Routes :** définition des points d'entrée HTTP.
+- **Controllers :** gestion des requêtes et réponses.
+- **Services :** application des règles métier.
+- **Repositories :** communication avec la base de données.
+- **Tests :** vérification du comportement des modules.
 
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+L'application et le serveur sont également séparés afin de faciliter les tests et de maîtriser le démarrage de l'API.
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+### Packages partagés
 
-```sh
-turbo build --filter=docs
-```
+Les packages communs permettent de centraliser certains éléments utilisés par plusieurs applications :
 
-Without global `turbo`:
+- Types TypeScript.
+- Schémas de validation.
+- Composants d'interface.
+- Accès à la base de données.
 
-```sh
-npx turbo build --filter=docs
-npm exec turbo build --filter=docs
-npm exec turbo build --filter=docs
-```
+Cette approche permet notamment de limiter la duplication de code entre le frontend et le backend.
 
-### Develop
+## Installation
 
-To develop all apps and packages, run the following command:
+Les instructions d'installation et de configuration seront complétées au fur et à mesure de la mise en place du monorepo.
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+Prérequis envisagés :
 
-```sh
-cd my-turborepo
-turbo dev
-```
+- Node.js
+- pnpm
+- PostgreSQL
 
-Without global `turbo`, use your package manager:
+## Objectifs techniques
 
-```sh
-cd my-turborepo
-npx turbo dev
-npm exec turbo dev
-npm exec turbo dev
-```
+Les principaux objectifs du projet sont :
 
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+1. Construire une architecture modulaire et maintenable.
+2. Séparer clairement les responsabilités frontend et backend.
+3. Mutualiser les types et les validations.
+4. Centraliser la gestion des données.
+5. Faciliter l'ajout de nouvelles fonctionnalités.
+6. Mettre en place des tests pour fiabiliser les modules.
+7. Construire une application évolutive avec une structure proche des pratiques professionnelles.
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+## Licence
 
-```sh
-turbo dev --filter=web
-```
+Projet personnel en cours de développement.
 
-Without global `turbo`:
-
-```sh
-npx turbo dev --filter=web
-npm exec turbo dev --filter=web
-npm exec turbo dev --filter=web
-```
-
-### Remote Caching
-
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
-
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
-
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo login
-```
-
-Without global `turbo`, use your package manager:
-
-```sh
-cd my-turborepo
-npx turbo login
-npm exec turbo login
-npm exec turbo login
-```
-
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
-
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo link
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo link
-npm exec turbo link
-npm exec turbo link
-```
-
-## Useful Links
-
-Learn more about the power of Turborepo:
-
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+Les conditions de distribution et de réutilisation seront précisées ultérieurement.
